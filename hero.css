@@ -1,0 +1,20 @@
+/* 맨 위: 랜딩에서 보던 그 과정의 장면 */
+#top{padding-top:0}
+.hero{position:relative;height:clamp(480px,51.4vw,82svh);min-height:480px;overflow:hidden;background:#070605}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+.hero h1{position:absolute;left:var(--ed);bottom:clamp(20px,2.4vw,38px);padding:0}
+.lit .hero h1,.lit .hd{color:#14110e}.half .hd{color:#14110e}
+.top>.wrap .lead{margin-top:clamp(26px,2.6vw,42px)}
+@media(min-width:900px) and (max-aspect-ratio:3/2){.hero img{object-position:62% 60%}}
+@media(min-width:600px) and (max-width:899px){.hero img{object-position:58% 50%}.hero{height:min(66vw,56svh)!important}.hero h1{font-size:min(12vw,24vh)}}
+@media(max-width:899px){.top#top{padding-top:66px}.hero{height:min(112vw,56svh);min-height:380px}.lit .hd,.half .hd{color:var(--dw)}.hero h1{bottom:16px}.top>.wrap .lead{margin-top:22px}}
+@media(max-height:520px){.hero{min-height:260px;height:78svh}.hero img{object-position:50% 100%}}
+
+/* 아래로 스크롤: 모든 페이지가 같은 모양. 넓은 화면은 설명 줄 가운데, 좁은 화면은 맨 아래에 떠 있다가 내리기 시작하면 사라진다 */
+.lead{position:relative}
+.dn{width:max-content;padding:8px 16px 0;border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:10px;font:500 16px/1.3 Pretendard,sans-serif;letter-spacing:-.012em;color:#e3eae7;cursor:pointer;pointer-events:auto}
+.dn i{position:relative;overflow:hidden;width:2px;height:38px;background:rgba(255,255,255,.22)}.dn i::after{content:"";position:absolute;inset:0;background:#e8952e;transform:translateY(-100%);animation:flow 2.4s cubic-bezier(.6,0,.3,1) infinite}@keyframes flow{0%{transform:translateY(-100%)}55%,62%{transform:none}100%{transform:translateY(100%)}}
+.lead .dn{position:absolute;left:0;right:0;bottom:0;margin-inline:auto}
+.dnf{position:fixed;z-index:5;left:0;right:0;bottom:0;height:150px;display:flex;align-items:flex-end;justify-content:center;pointer-events:none;background:linear-gradient(rgba(7,6,5,0),#070605 44%);transition:opacity .3s,visibility 0s}.dnf.off{opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}
+@media(max-height:560px){.dnf{height:92px}.dn{gap:7px;font-size:15px}.dn i{height:20px}}
+@media(prefers-reduced-motion:reduce){.dn i::after{animation:none;transform:none}}

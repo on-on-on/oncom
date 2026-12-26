@@ -1,0 +1,44 @@
+/* 배치는 원래 그대로. 글자 크기와 버그만 손본다 */
+:root{--ed:calc(max(0px,(100% - 1680px)/2) + var(--x))}
+/* 넓은 모니터에서 장면 제목·버튼이 본문과 어긋나던 것 */
+#work h2{left:var(--ed)}.hd{padding-inline:var(--ed)}
+@media(min-width:1100px){.hr{right:var(--ed)}}
+/* 크기: 맨 위 제목 / 구역 제목 / 숫자 / 항목 / 설명 */
+h1{font-size:min(var(--t1),22vh);line-height:1.04;letter-spacing:-.042em;margin-left:-.035em}
+.sh h2{font-size:var(--t2);line-height:1.22;letter-spacing:-.03em}
+#work h2,#exam h2,#class h2,.qh h3{font-size:var(--t3)}
+.cls h3,.cap h3,.cbt h3{font-size:var(--t4)}footer h2{font-size:var(--t3)}
+.lead b{font-size:var(--t4)}.lead p{font-size:var(--t5);line-height:1.6}
+.sh p{font-size:var(--t5)}
+.why b,.qz h3,.goals b{font-size:var(--t4)}.sub h4{font-size:var(--t4)}
+.why span,.qz>p,#say,.goals span,.qz button,.sub li,.sub h4 span{font-size:var(--t5)}.goals i,.sub h5,.qh span{font-size:var(--t5)}
+.cls h3+p,.cap p{font-size:var(--t5)}.cls .rows,.rows{font-size:var(--t5)}.cls .rows small,.goal{font-size:var(--t5)}
+.way ol b,.oa b{font-size:var(--t4)}.way li span,.oa p{font-size:var(--t5)}.two{font-size:var(--t5)}
+.other b{font-size:var(--t4)}.other a{min-height:clamp(54px,4.4vw,66px)}.other span{font-size:var(--t5)}
+#contact dd{font-size:var(--t5)}#contact dd.t{font-size:var(--t4)}.reg{font-size:var(--t6)}
+.lines .txt h3{font-size:var(--t4)}.lines .txt h3 b{font-size:var(--t4)}.lines .txt p{font-size:var(--t5)}
+@media(min-width:900px){
+ .facts dt{font-size:var(--t5)}.facts p{font-size:var(--t5)}.facts .n,.facts .n.g3{font-size:var(--n);line-height:1.2}
+ .facts .n small,.facts .n.g3 small{font-size:.34em}.facts .n i,.facts .n.g3 i{font-size:.27em}
+ .p-coding .facts .n,.p-cad .facts .n,.p-ai .facts .n,.p-design .facts .n{font-size:var(--t2);letter-spacing:-.035em;line-height:1.35}
+ .two b{font-size:var(--n)}.way{height:200px}.ln{top:106px}.way li{top:130px}.way li::before{top:-31.5px;width:15px;height:15px}
+}
+/* 1100px 안팎에서 절차 설명끼리 겹치던 것, 관련 자격증 글이 이름을 덮던 것 */
+@media(min-width:900px) and (max-width:1239px){.way li{white-space:normal;max-width:23%}.way li span{display:block;font-size:var(--t6)}#cert .oa{flex-wrap:wrap}}
+@media(max-width:899px){
+ h1{font-size:min(var(--t1),36vh)}.lead p{font-size:var(--t5)}.lead b{font-size:var(--t4)}
+ .facts .n,.facts .n.g3{font-size:var(--n);line-height:1.1}.facts .n i,.facts .n.g3 i{font-size:var(--t7);margin-right:4px}.facts .n small,.facts .n.g3 small{font-size:var(--t5)}.facts .n span+i,.facts .n.g3 span+i{margin-left:12px}
+ .p-coding .facts .n,.p-cad .facts .n,.p-ai .facts .n,.p-design .facts .n{font-size:var(--t2)}
+ .why span,.qz>p,#say,.goals span,.qz button,.sub li,.sub h4 span,.cls h3+p,.cap p,.cls .rows,.rows,.act,.goal,.oa p{font-size:var(--t5)}
+ .goals i,.sub h5,.qh span,.cls .rows small{font-size:var(--t6)}
+ .way ol b{font-size:var(--t5)}.oa b{font-size:var(--t4)}.two{font-size:var(--t6)}.two b{font-size:var(--n)}
+ .list #jobs li.on h3{font-size:var(--t3)}.list #jobs h3{font-size:var(--t4)}.list .txt p{font-size:var(--t5)}
+ #contact dd{font-size:var(--t5)}#contact dd.t{font-size:var(--t4)}
+}
+@media(max-width:379px){.facts .n,.facts .n.g3{font-size:var(--n)}.facts .n span+i,.facts .n.g3 span+i{margin-left:8px}}
+/* 폰의 흰 구역: 위쪽 전화·메뉴 버튼 뒤에 흰 띠를 깔아 글자가 버튼 밑에서 겹치지 않게 한다. 띠는 그 구역 안에서만 보인다 */
+@media(max-width:899px){section.wrap[id]{clip-path:inset(0)}
+section.wrap[id]::before{content:"";position:fixed;z-index:5;top:0;left:0;right:0;height:74px;background:linear-gradient(#fff 64px,rgba(255,255,255,0));pointer-events:none}}
+
+/* 숫자 옆 작은 글자: 배율 대신 단계로 */
+.dn{font-size:var(--t6)}.facts .n small,.facts .n.g3 small,.two b small{font-size:var(--t5)!important}.facts .n i,.facts .n.g3 i{font-size:var(--t6)!important}
