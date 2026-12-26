@@ -1,0 +1,4 @@
+:root{--k:3.528vw}
+body.lt{background:#fff;color:var(--ink)}html:has(body.lt){background:#fff}
+.lt .hd{color:var(--ink)}.lt .hr{color:var(--ink)}.lt .hr .gl{background:rgba(255,255,255,.93);border-color:rgba(13,15,20,.16)}.lt .hr:has(+#menu.o){color:#f1f6f4}.lt .hr:has(+#menu.o) .gl{background:rgba(24,21,18,.86);border-color:rgba(255,255,255,.16)}
+@media(max-width:899px){:root{--k:8.333vw}}
