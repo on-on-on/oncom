@@ -56,7 +56,7 @@ const INSIDE=/\/about\//.test(location.pathname),ART={},keyOf=a=>a.getAttribute(
 if(!INSIDE)$$('a[href^="../"]').forEach(a=>{const h=a.getAttribute('href'),k=ART[keyOf(a)];a.href='https://claude.ai/artifact/'+(k||'R5kqWrHr675e4uavet7VPT'+h.slice(13));a.target='_blank';a.rel='noopener'});
 // ---------- 모래로 넘어오고 넘어가기
 if(window.Sand){
- if(Sand.on){window.__wait=1;const way=location.hash=='#way';(way?new Promise(r=>setTimeout(r,500)):Promise.race([document.fonts.load('600 60px Pretendard','할 줄'),new Promise(r=>setTimeout(r,1500))])).then(()=>requestAnimationFrame(()=>{(way?Sand.fade():Sand.gather(Sand.glyphs($('h1')),{ms:1400,amp:70,out:560})).then(()=>window.__wait=0)}))}
+ if(Sand.on){window.__wait=1;const way=location.hash=='#way';(way?new Promise(r=>setTimeout(r,500)):Promise.race([document.fonts.load('600 60px Pretendard','할 줄'),new Promise(r=>setTimeout(r,1500))])).then(()=>requestAnimationFrame(()=>{(way?Sand.fade():Sand.gather(Sand.glyphs($('h1')),{ms:950,amp:60})).then(()=>window.__wait=0)}))}
  if(INSIDE)$$('a[href^="../"]:not([href^="../index.html"])').forEach(a=>a.addEventListener('click',e=>{if(!Sand.plain(e))return;e.preventDefault();let up=null;try{up=parent!==window&&parent.__go}catch(e){}if(up)up(keyOf(a),a.hash);else Sand.leave(Sand.texts(document.body),()=>location.href=a.href)}));
  if(INSIDE)$$('a[href^="../index.html"]').forEach(a=>a.addEventListener('click',e=>{if(!Sand.plain(e))return;let up=null;try{up=parent!==window&&parent.__back}catch(e){}if(up){e.preventDefault();up(a.hash.slice(1));return}if(!Sand.can())return;e.preventDefault();Sand.leave(Sand.texts(document.body),()=>location.href=a.href)}));
 }
