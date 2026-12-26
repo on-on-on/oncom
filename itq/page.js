@@ -78,7 +78,7 @@ document.addEventListener('pointerdown',e=>{if(!e.target.closest('#menu,.hr'))me
 const INSIDE=true,keyOf=a=>a.getAttribute('href').split('/')[1];
 // ---------- 모래로 넘어오고 넘어가기
 if(window.Sand){
- if(Sand.on)Promise.race([document.fonts.load('600 60px Pretendard','ITQ'),new Promise(r=>setTimeout(r,1500))]).then(()=>requestAnimationFrame(()=>scrollY<40&&!location.hash?Sand.gather((h=>{h.style.color='#f7f3ea';const q=Sand.glyphs(h);h.style.color='';return q})($('h1')),{ms:1400,amp:70,out:560}):Sand.fade()));
+ if(Sand.on)Promise.race([document.fonts.load('600 60px Pretendard','ITQ'),new Promise(r=>setTimeout(r,1500))]).then(()=>requestAnimationFrame(()=>scrollY<40&&!location.hash?Sand.gather((h=>{h.style.color='#f7f3ea';const q=Sand.glyphs(h);h.style.color='';return q})($('h1')),{ms:950,amp:60}):Sand.fade()));
  if(INSIDE)document.querySelectorAll('a[href^="../"]:not([href^="../index.html"])').forEach(a=>a.addEventListener('click',e=>{if(!Sand.plain(e))return;e.preventDefault();
   // 다른 안내 페이지: 랜딩 위에 열려 있으면 랜딩이 갈아 끼운다
   let up=null;try{up=parent!==window&&parent.__go}catch(e){}if(up)up(keyOf(a),a.hash);else Sand.leave(Sand.texts(document.body),()=>location.href=a.href)}));
