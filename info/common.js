@@ -36,7 +36,7 @@ const veiled=()=>{try{if(window.Sand&&Sand.on)return true;if(parent!==window){if
 const shown=new Promise(r=>{const a=Date.now(),f=()=>!veiled()||Date.now()-a>14000?r():setTimeout(f,60);f()});
 // 모래로 넘어오고 넘어가기: 다른 안내 페이지와 같은 방식
 if(window.Sand){
- if(Sand.on)Promise.race([document.fonts.load('600 60px Pretendard',$('h1').textContent),new Promise(r=>setTimeout(r,1500))]).then(()=>requestAnimationFrame(()=>{if(scrollY>40)return Sand.fade();const h=$('h1');h.style.color='#f7f3ea';const q=Sand.glyphs(h);h.style.color='';Sand.gather(q,{ms:1400,amp:70,out:560})}));
+ if(Sand.on)Promise.race([document.fonts.load('600 60px Pretendard',$('h1').textContent),new Promise(r=>setTimeout(r,1500))]).then(()=>requestAnimationFrame(()=>{if(scrollY>40)return Sand.fade();const h=$('h1');h.style.color='#f7f3ea';const q=Sand.glyphs(h);h.style.color='';Sand.gather(q,{ms:950,amp:60})}));
  // 과정·공고 목록은 자료를 새로 읽으면 다시 그려지므로 문서 전체에서 받는다
  document.addEventListener('click',e=>{const a=e.target.closest('a[href^="../"]');if(!a||!Sand.plain(e))return;const h=a.getAttribute('href'),home=h.startsWith('../index.html');let up=null;
   try{up=parent!==window&&(home?parent.__back:parent.__go)}catch(e){}
