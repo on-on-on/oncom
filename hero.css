@@ -11,7 +11,7 @@
 @media(max-height:520px){.hero{min-height:260px;height:78svh}.hero img{object-position:50% 100%}}
 
 /* 아래로 스크롤: 처음 화면과 같은 동그라미. 넓은 화면은 맨 위 그림의 오른쪽 아래, 좁은 화면은 화면 오른쪽 아래에 떠 있다가 내리기 시작하면 사라진다 */
-.lead{position:relative}
+.lead{position:relative}.lead p{transition:opacity .25s,visibility 0s}.lead p.up{opacity:0;visibility:hidden;transition:opacity .25s,visibility 0s .25s}
 .dn{display:flex;align-items:center;gap:12px;padding:0;border:0;border-radius:24px;background:none;font:500 15px/1 Pretendard,sans-serif;letter-spacing:-.012em;color:#f7f0e4;white-space:nowrap;cursor:pointer;pointer-events:auto;-webkit-tap-highlight-color:transparent}
 .dn svg{flex:none;width:48px;height:48px;overflow:visible;fill:none;stroke:currentColor;stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round}.dn circle{stroke-opacity:.5;fill:rgba(7,6,5,.34);transition:stroke-opacity .3s}.dn path{stroke-width:1.5;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
 @media(hover:hover){.dn:hover circle{stroke-opacity:1}.dn:hover path{transform:translateY(3px)}}

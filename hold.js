@@ -48,7 +48,7 @@ return{still,init,redraw,go,to,scene,exam,part,ease,narrow,get SEC(){return SEC}
 // 아래로 스크롤 안내. 누르면 다음 내용까지 내려가고, 손을 대면 멈춘다
 {const lead=document.querySelector('.lead'),next=document.querySelector('.facts');if(lead&&next){
 const d=document.createElement('button'),fx=document.createElement('div'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;d.type='button';d.className='dn';d.innerHTML='<span>아래로 스크롤</span><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21.4"/><path d="M16.5 19.8l5.5 5.5 5.5-5.5"/></svg>';d.setAttribute('aria-label','아래로 스크롤');fx.className='dnf';
-const show=()=>fx.classList.toggle('off',scrollY>30);
+const say=lead.querySelector('p'),show=()=>{fx.classList.toggle('off',scrollY>30);if(say)say.classList.toggle('up',innerWidth>=900&&say.getBoundingClientRect().top<84)};
 const hero=document.querySelector('.hero'),place=()=>{if(hero&&innerWidth>=900){if(d.parentNode!==hero)hero.append(d);fx.remove()}else{if(d.parentNode!==fx)fx.append(d);if(!fx.isConnected)document.body.append(fx)}};
 place();show();new ResizeObserver(place).observe(lead);document.fonts.ready.then(place);addEventListener('scroll',show,{passive:true});
 let id=0;const halt=()=>{cancelAnimationFrame(id);id=0};['wheel','touchstart','keydown','pointerdown'].forEach(n=>addEventListener(n,halt,{passive:true}));
