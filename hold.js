@@ -47,9 +47,9 @@ return{still,init,redraw,go,to,scene,exam,part,ease,narrow,get SEC(){return SEC}
 
 // 아래로 스크롤 안내. 누르면 다음 내용까지 내려가고, 손을 대면 멈춘다
 {const lead=document.querySelector('.lead'),next=document.querySelector('.facts');if(lead&&next){
-const d=document.createElement('button'),fx=document.createElement('div'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;d.type='button';d.className='dn';d.innerHTML='아래로 스크롤<i aria-hidden="true"></i>';fx.className='dnf';
+const d=document.createElement('button'),fx=document.createElement('div'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;d.type='button';d.className='dn';d.innerHTML='<span>아래로 스크롤</span><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21.4"/><path d="M16.5 19.8l5.5 5.5 5.5-5.5"/></svg>';d.setAttribute('aria-label','아래로 스크롤');fx.className='dnf';
 const show=()=>fx.classList.toggle('off',scrollY>30);
-const place=()=>{const [l,r]=[lead.querySelector('b'),lead.querySelector('p')].map(e=>e.getBoundingClientRect()),c=innerWidth/2,mid=innerWidth>=900&&l.right<c-90&&r.left>c+90;if(mid){if(d.parentNode!==lead)lead.append(d);fx.remove()}else{if(d.parentNode!==fx)fx.append(d);if(!fx.isConnected)document.body.append(fx)}};
+const hero=document.querySelector('.hero'),place=()=>{if(hero&&innerWidth>=900){if(d.parentNode!==hero)hero.append(d);fx.remove()}else{if(d.parentNode!==fx)fx.append(d);if(!fx.isConnected)document.body.append(fx)}};
 place();show();new ResizeObserver(place).observe(lead);document.fonts.ready.then(place);addEventListener('scroll',show,{passive:true});
 let id=0;const halt=()=>{cancelAnimationFrame(id);id=0};['wheel','touchstart','keydown','pointerdown'].forEach(n=>addEventListener(n,halt,{passive:true}));
 d.addEventListener('click',()=>{halt();const a=scrollY,b=a+next.getBoundingClientRect().top-(innerWidth<900?84:104);if(still){scrollTo({top:b,behavior:'instant'});return}let s=0;const f=t=>{s=s||t;const v=Math.min(1,(t-s)/1300),e=v<.5?2*v*v:1-2*(1-v)*(1-v);scrollTo({top:a+(b-a)*e,behavior:'instant'});id=v<1?requestAnimationFrame(f):0};id=requestAnimationFrame(f)})}}

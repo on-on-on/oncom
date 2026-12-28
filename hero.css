@@ -10,11 +10,13 @@
 @media(max-width:899px){.top#top{padding-top:66px}.hero{height:min(112vw,56svh);min-height:380px}.lit .hd,.half .hd{color:var(--dw)}.hero h1{bottom:16px}.top>.wrap .lead{margin-top:22px}}
 @media(max-height:520px){.hero{min-height:260px;height:78svh}.hero img{object-position:50% 100%}}
 
-/* 아래로 스크롤: 모든 페이지가 같은 모양. 넓은 화면은 설명 줄 가운데, 좁은 화면은 맨 아래에 떠 있다가 내리기 시작하면 사라진다 */
+/* 아래로 스크롤: 처음 화면과 같은 동그라미. 넓은 화면은 맨 위 그림의 오른쪽 아래, 좁은 화면은 화면 오른쪽 아래에 떠 있다가 내리기 시작하면 사라진다 */
 .lead{position:relative}
-.dn{width:max-content;padding:8px 16px 0;border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:10px;font:500 16px/1.3 Pretendard,sans-serif;letter-spacing:-.012em;color:#e3eae7;cursor:pointer;pointer-events:auto}
-.dn i{position:relative;overflow:hidden;width:2px;height:38px;background:rgba(255,255,255,.22)}.dn i::after{content:"";position:absolute;inset:0;background:#e8952e;transform:translateY(-100%);animation:flow 2.4s cubic-bezier(.6,0,.3,1) infinite}@keyframes flow{0%{transform:translateY(-100%)}55%,62%{transform:none}100%{transform:translateY(100%)}}
-.lead .dn{position:absolute;left:0;right:0;bottom:0;margin-inline:auto}
-.dnf{position:fixed;z-index:5;left:0;right:0;bottom:0;height:150px;display:flex;align-items:flex-end;justify-content:center;pointer-events:none;background:linear-gradient(rgba(7,6,5,0),#070605 44%);transition:opacity .3s,visibility 0s}.dnf.off{opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}
-@media(max-height:560px){.dnf{height:92px}.dn{gap:7px;font-size:15px}.dn i{height:20px}}
-@media(prefers-reduced-motion:reduce){.dn i::after{animation:none;transform:none}}
+.dn{display:flex;align-items:center;gap:12px;padding:0;border:0;border-radius:24px;background:none;font:500 15px/1 Pretendard,sans-serif;letter-spacing:-.012em;color:#f7f0e4;white-space:nowrap;cursor:pointer;pointer-events:auto;-webkit-tap-highlight-color:transparent}
+.dn svg{flex:none;width:48px;height:48px;overflow:visible;fill:none;stroke:currentColor;stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round}.dn circle{stroke-opacity:.5;fill:rgba(7,6,5,.34);transition:stroke-opacity .3s}.dn path{stroke-width:1.5;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+@media(hover:hover){.dn:hover circle{stroke-opacity:1}.dn:hover path{transform:translateY(3px)}}
+.hero .dn{position:absolute;z-index:3;right:var(--ed);bottom:clamp(20px,2.4vw,38px)}.hero .dn span{display:none}.hero .dn circle{fill:rgba(18,13,9,.94)}
+
+.dnf{position:fixed;z-index:5;left:0;right:0;bottom:0;height:150px;padding:0 var(--x) clamp(14px,2.6vh,28px);display:flex;align-items:flex-end;justify-content:flex-end;pointer-events:none;background:linear-gradient(rgba(7,6,5,0),#070605 44%);transition:opacity .3s,visibility 0s}.dnf.off{opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}
+.dnf .dn svg{width:44px;height:44px}
+@media(max-height:560px){.dnf{height:86px;padding-bottom:12px}.dn svg,.dnf .dn svg{width:38px;height:38px}}
