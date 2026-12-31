@@ -43,3 +43,16 @@ if(window.Sand){
   if(up){e.preventDefault();home?up(a.hash.slice(1)):up(h.split('/')[1],a.hash);return}
   if(home&&!Sand.can())return;e.preventDefault();Sand.leave(Sand.texts(document.body),()=>location.href=a.href)});
 }
+
+// PC: 오른쪽 위 버튼 뒤로 지나가는 글자와 링크는 버튼에 닿기 직전에 흐려진다. 폰은 버튼 뒤에 깐 띠가 이 일을 한다
+(()=>{const hr=document.querySelector('.hr');if(!hr)return;const U='.btn,.lnk,.n,dd,.two',A='section.wrap,#after,#yr,#jb,.gs,.gd,.nx,footer',R=document.createRange();let list=[],on=new Set,q=0;
+const find=()=>{list=[];document.querySelectorAll(A).forEach(s=>s.querySelectorAll('*').forEach(e=>{if(e.closest('.lead,svg,.scr,#stage')||e.parentElement.closest(U))return;if(e.matches(U)||[...e.childNodes].some(n=>n.nodeType===3&&n.data.trim()))list.push(e)}))};
+const off=e=>{e.style.removeProperty('opacity');e.style.removeProperty('pointer-events');on.delete(e)};
+const run=()=>{q=0;if(innerWidth<900){on.forEach(off);return}const b=hr.getBoundingClientRect();
+ for(const e of list){let r=e.getBoundingClientRect();if(r.top>b.bottom+12||r.bottom<b.top-40||!r.width){if(on.has(e))off(e);continue}
+  if(!e.matches('.btn')){R.selectNodeContents(e);r=R.getBoundingClientRect()}
+  if(r.right<b.left-6||r.left>b.right+6){if(on.has(e))off(e);continue}
+  const v=Math.min(1,Math.max(0,(r.top-b.bottom+6)/12));if(v===1){if(on.has(e))off(e);continue}
+  e.style.setProperty('opacity',v.toFixed(2),'important');e.style.setProperty('pointer-events',v<.5?'none':'auto');on.add(e)}};
+const ask=()=>{q=q||requestAnimationFrame(run)};find();ask();addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);addEventListener('load',()=>{find();ask()});
+new MutationObserver(m=>{if(m.some(x=>x.addedNodes.length)){find();ask()}}).observe(document.body,{childList:true,subtree:true})})();
